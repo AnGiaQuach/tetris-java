@@ -10,7 +10,6 @@ import shape.IShape;
 import shape.JShape;
 import shape.OShape;
 import shape.ZShape;
-import common.GameState;
 import java.util.concurrent.Executors;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;

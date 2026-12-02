@@ -20,7 +20,7 @@ public class GameModel {
     Boolean[][] board = new Boolean[50][50];// 0-index
 
     final int DROP_INTERVAL = 250;
-    final int LOCK_TIME_BEFORE_DROP = 500;
+    final int LOCK_TIME_BEFORE_DROP = 1000;
     final int DELAY_TIME_BEFORE_SWITCHING_TO_NEW_BLOCK = 500;
     final int REFRESH_RATE = 10;
 
@@ -278,11 +278,15 @@ public class GameModel {
             if (!this.canMoveDown()) {
                 lockForDelay = true;
                 delay_lastTime = System.nanoTime();
+            } else {
+                lastTime = System.nanoTime();
             }
         } else if (lockForDelay && !lockForDrop) {
             if (this.canMoveDown()) {
                 lockForDrop = true;
                 drop_lastTime = System.nanoTime();
+            } else {
+                delay_lastTime = System.nanoTime();
             }
         } else if (lockForDelay && lockForDrop) {
             if (!this.canMoveDown()) {
@@ -290,6 +294,7 @@ public class GameModel {
                 delay_lastTime = System.nanoTime();
             }
         }
+        tick();
     }
 
     synchronized void tick() {

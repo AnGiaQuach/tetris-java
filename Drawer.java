@@ -28,6 +28,7 @@ public class Drawer {
     }
 
     public void drawShape(Shape s) {
+
         Coordinate[] form = s.getForm();
         Coordinate[] graphicCoordinates = new Coordinate[form.length];
 
